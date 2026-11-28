@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking Enquiry — JUST TREY</title>
+  <meta name="description" content="Send a booking enquiry to JUST TREY. Tell us the session, the date and the scope — we'll reply with availability and next steps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("jt-theme");
+        if (!t) {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#171717" />
+  <meta property="og:title" content="Booking Enquiry — JUST TREY" />
+  <meta property="og:description" content="Send a booking enquiry to JUST TREY. Tell us the session, the date and the scope — we'll reply with availability and next steps." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="island">
+      <div class="island__bar">
+        <a href="index.html" class="brand" aria-label="Just Trey — Home">
+  <img class="brand__logo logo-on-light" src="assets/camera-logo.svg"  alt="" height="28" />
+  <img class="brand__logo logo-on-dark"  src="assets/camera-logo-2.svg" alt="" height="28" />
+</a>
+        <nav class="nav-links" aria-label="Primary">
+          <span class="nav-pill" aria-hidden="true"></span>
+          <a href="index.html">Home</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="services.html">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <a href="booking.html" class="btn btn--primary nav-cta">Book a Session</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu"><div class="mobile-menu__inner"><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></li>
+        <li><a href="booking.html" class="btn btn--primary btn--wide">Book a Session</a></li>
+      </ul></div></div>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Booking Enquiry</p>
+      <h1>Tell us about<br /><span class="italic text-bronze">the session.</span></h1>
+      <p>Fill in the form below and we'll reply with availability and next steps. This is an enquiry, not a confirmed booking — nothing is reserved until we've confirmed the date together.</p>
+    </div>
+  </section>
+
+  <!-- ============ FORM ============ -->
+  <section class="section">
+    <div class="container">
+
+      <div class="form-success" id="booking-success" role="status" aria-live="polite">
+        <h3 style="margin-bottom: 0.5rem;">Enquiry received.</h3>
+        <p>Thank you — your booking enquiry has been prepared. If your browser opened a WhatsApp message, please send it to complete the enquiry. Otherwise we'll be in touch shortly using the details you provided.</p>
+      </div>
+
+      <form class="form form--two" id="booking-form" novalidate>
+
+        <div class="field">
+          <label for="name">Full name *</label>
+          <input type="text" id="name" name="name" autocomplete="name" required />
+          <span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address *</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+          <span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number *</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+263 …" required />
+          <span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label for="service">Photography service *</label>
+          <select id="service" name="service" required>
+            <option value="">Please choose…</option>
+            <option value="Portrait">Portrait</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Event">Event</option>
+            <option value="Graduation">Graduation</option>
+            <option value="Studio">Studio</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Family & Couples">Family & Couples</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+          <span class="error"></span>
+        </div>
+
+        <div class="field">
+          <label for="package">Preferred package</label>
+          <select id="package" name="package">
+            <option value="">No preference</option>
+            <option value="Mini Session">Mini Session</option>
+            <option value="Full Portrait Session">Full Portrait Session</option>
+            <option value="Brand & Commercial">Brand & Commercial</option>
+            <option value="Ceremony Coverage">Ceremony Coverage</option>
+            <option value="Full Wedding Day">Full Wedding Day</option>
+            <option value="Event Coverage">Event Coverage</option>
+            <option value="Custom quote">Custom quote</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <input type="date" id="date" name="date" />
+        </div>
+
+        <div class="field">
+          <label for="time">Preferred time</label>
+          <input type="time" id="time" name="time" />
+        </div>
+
+        <div class="field field--full">
+          <label for="location">Location or venue</label>
+          <input type="text" id="location" name="location" placeholder="City, venue or area" />
+        </div>
+
+        <div class="field field--full">
+          <label for="notes">Additional requirements or special requests</label>
+          <textarea id="notes" name="notes" placeholder="Anything we should know — the occasion, the feeling you want, the number of people, timing, etc."></textarea>
+        </div>
+
+        <div class="field field--full">
+          <p class="form-note">
+            By submitting this enquiry you agree to be contacted about your booking. Your details will not be shared with anyone else. See the <a href="privacy.html" class="text-bronze">Privacy Policy</a>.
+          </p>
+        </div>
+
+        <div class="field field--full">
+          <button type="submit" class="btn btn--primary">Send Enquiry</button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ WHAT HAPPENS NEXT ============ -->
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What happens next</p>
+        <h2>From enquiry to confirmation.</h2>
+      </div>
+
+      <div class="values reveal">
+        <div class="value">
+          <h3>01. We receive your enquiry</h3>
+          <p>Your details are saved and prepared for the studio. You'll be contacted using the email or phone number you provided.</p>
+        </div>
+        <div class="value">
+          <h3>02. We reply with availability</h3>
+          <p>If the date is free, we'll confirm availability and share the relevant package details or a tailored quote.</p>
+        </div>
+        <div class="value">
+          <h3>03. You confirm</h3>
+          <p>A booking is only confirmed once the deposit is received and the date is reserved in writing. Until then, the enquiry is provisional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ALT ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Prefer to talk?</p>
+        <h1>Contact us directly.</h1>
+        <p>If you'd rather message first before submitting the form, use the contact page — WhatsApp, phone and email are all available there.</p>
+      </div>
+      <div class="text-center">
+        <a href="contact.html" class="btn btn--outline">Go to Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">JUST <span>TREY</span></a>
+          <p>Every Frame. A Lasting Impression. Photography & Creative Studio based in Zimbabwe.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year></span> JUST TREY Photography & Creative Studio.</p>
+        <p>USD · Zimbabwe</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

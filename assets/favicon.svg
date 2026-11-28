@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>favicon.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M14 0 L50 0 C57.732 0 64 6.268 64 14 L64 50 C64 57.732 57.732 64 50 64 L14 64 C6.268 64 0 57.732 0 50 L0 14 C0 6.268 6.268 0 14 0 Z" fill="#171717"/>
+    <text transform="matrix(1 0 0 1 8.373 49.536)" x="0" y="0" xml:space="preserve" font-family="Anurati, sans-serif" font-size="45" fill="#a58b70"><tspan x="0" y="0">JT</tspan></text>
+  </g>
+</svg>

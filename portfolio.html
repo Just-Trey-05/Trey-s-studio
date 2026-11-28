@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — JUST TREY</title>
+  <meta name="description" content="A curated selection of portrait, wedding, event, graduation, studio, commercial and family photography by JUST TREY." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("jt-theme");
+        if (!t) {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#171717" />
+  <meta property="og:title" content="Portfolio — JUST TREY" />
+  <meta property="og:description" content="A curated selection of portrait, wedding, event, graduation, studio, commercial and family photography by JUST TREY." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="island">
+      <div class="island__bar">
+        <a href="index.html" class="brand" aria-label="Just Trey — Home">
+  <img class="brand__logo logo-on-light" src="assets/camera-logo.svg"  alt="" height="28" />
+  <img class="brand__logo logo-on-dark"  src="assets/camera-logo-2.svg" alt="" height="28" />
+</a>
+        <nav class="nav-links" aria-label="Primary">
+          <span class="nav-pill" aria-hidden="true"></span>
+          <a href="index.html">Home</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="services.html">Services</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <a href="booking.html" class="btn btn--primary nav-cta">Book a Session</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu"><div class="mobile-menu__inner"><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></li>
+        <li><a href="booking.html" class="btn btn--primary btn--wide">Book a Session</a></li>
+      </ul></div></div>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Selected frames.</h1>
+      <p>A curated edit from recent work — portraits, weddings, events, graduations, studio sessions, commercial work and families. Click any image to view it full-screen.</p>
+    </div>
+  </section>
+
+  <!-- ============ FILTERS + GRID ============ -->
+  <section class="section section--tight">
+    <div class="container">
+
+      <div class="filters">
+        <button class="filter-btn is-active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="portrait">Portrait</button>
+        <button class="filter-btn" data-filter="wedding">Wedding</button>
+        <button class="filter-btn" data-filter="event">Event</button>
+        <button class="filter-btn" data-filter="graduation">Graduation</button>
+        <button class="filter-btn" data-filter="studio">Studio</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="family">Family & Couples</button>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <!-- SWAP: all images with real JUST TREY photographs -->
+        <button class="portfolio-item" data-category="portrait" data-title="Portrait — natural light">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=80" alt="Editorial portrait in natural light" />
+          <span class="portfolio-item__caption">Portrait — natural light</span>
+        </button>
+
+        <button class="portfolio-item" data-category="wedding" data-title="Wedding — ceremony">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Wedding ceremony" />
+          <span class="portfolio-item__caption">Wedding — ceremony</span>
+        </button>
+
+        <button class="portfolio-item" data-category="event" data-title="Event — evening">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80" alt="Evening event" />
+          <span class="portfolio-item__caption">Event — evening</span>
+        </button>
+
+        <button class="portfolio-item" data-category="graduation" data-title="Graduation — milestone">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?auto=format&fit=crop&w=900&q=80" alt="Graduation portrait" />
+          <span class="portfolio-item__caption">Graduation — milestone</span>
+        </button>
+
+        <button class="portfolio-item" data-category="studio" data-title="Studio — controlled light">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=900&q=80" alt="Studio portrait" />
+          <span class="portfolio-item__caption">Studio — controlled light</span>
+        </button>
+
+        <button class="portfolio-item" data-category="commercial" data-title="Commercial — brand">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Commercial brand photography" />
+          <span class="portfolio-item__caption">Commercial — brand</span>
+        </button>
+
+        <button class="portfolio-item" data-category="family" data-title="Family — together">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80" alt="Family portrait" />
+          <span class="portfolio-item__caption">Family — together</span>
+        </button>
+
+        <button class="portfolio-item" data-category="portrait" data-title="Portrait — editorial">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Editorial portrait" />
+          <span class="portfolio-item__caption">Portrait — editorial</span>
+        </button>
+
+        <button class="portfolio-item" data-category="wedding" data-title="Wedding — detail">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80" alt="Wedding detail" />
+          <span class="portfolio-item__caption">Wedding — detail</span>
+        </button>
+
+        <button class="portfolio-item" data-category="event" data-title="Event — atmosphere">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80" alt="Event atmosphere" />
+          <span class="portfolio-item__caption">Event — atmosphere</span>
+        </button>
+
+        <button class="portfolio-item" data-category="studio" data-title="Studio — form">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80" alt="Studio form study" />
+          <span class="portfolio-item__caption">Studio — form</span>
+        </button>
+
+        <button class="portfolio-item" data-category="family" data-title="Couple — outdoors">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80" alt="Couple outdoors" />
+          <span class="portfolio-item__caption">Couple — outdoors</span>
+        </button>
+
+        <button class="portfolio-item" data-category="portrait" data-title="Portrait — close">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80" alt="Close portrait" />
+          <span class="portfolio-item__caption">Portrait — close</span>
+        </button>
+
+        <button class="portfolio-item" data-category="commercial" data-title="Commercial — product">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="Commercial product photograph" />
+          <span class="portfolio-item__caption">Commercial — product</span>
+        </button>
+
+        <button class="portfolio-item" data-category="graduation" data-title="Graduation — portrait">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Graduation portrait" />
+          <span class="portfolio-item__caption">Graduation — portrait</span>
+        </button>
+
+      </div>
+
+      <div class="text-center mt-lg">
+        <p class="text-stone" style="margin-inline:auto;">Looking for something specific? <a href="booking.html" class="text-bronze">Send an enquiry</a> and we'll share more from the archive.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Have a frame in mind?</h2>
+      <p>Tell us the occasion, the place, and the feeling you want to remember.</p>
+      <a href="booking.html" class="btn btn--bronze">Book a Session</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">JUST <span>TREY</span></a>
+          <p>Every Frame. A Lasting Impression. Photography & Creative Studio based in Zimbabwe.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year></span> JUST TREY Photography & Creative Studio.</p>
+        <p>USD · Zimbabwe</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
