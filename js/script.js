@@ -44,11 +44,19 @@ const CONFIG = {
 
 /* ---------- Island: shrink / expand ----------
    Scroll down = shrink to just the Book button. Scroll up = expand again.
-   Desktop also expands after hovering for PEEK_DELAY. */
+   Desktop also expands after hovering for PEEK_DELAY.
+   The island's width is animated between two measured pixel values, and Book sits in the
+   exact centre of both, so it never moves. */
 (function island() {
   const h = document.querySelector(".site-header");
   const isl = h && h.querySelector(".island");
-  if (!isl) return;
+  const bar = isl && isl.querySelector(".island__bar");
+  if (!bar) return;
+  const left = bar.querySelector(".side--left"), right = bar.querySelector(".side--right");
+  const cta = bar.querySelector(".nav-cta");
+  if (!left || !right || !cta) return;
+  const mobile = matchMedia("(max-width: 899px)");
+  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 
   /* -- scroll direction: needs a real swipe in one direction, so tiny wobbles don't flip it -- */
   let last = scrollY, run = 0, ticking = false;
@@ -68,25 +76,51 @@ const CONFIG = {
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 
-  /* -- mobile: animate the island between two measured pixel widths (CSS can't tween 100% -> "hug content") -- */
-  const cta = h.querySelector(".nav-cta");
-  const mobile = matchMedia("(max-width: 899px)");
-  const syncWidth = () => {
-    if (!mobile.matches || !cta) { isl.style.width = ""; return; }
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const gutter = parseFloat(getComputedStyle(h).paddingLeft) * 2;
-    const full = Math.min(460, h.clientWidth - gutter);
-    const small = cta.offsetWidth + rem * 0.7 + 2; // button + 0.35rem padding each side + 1px border each side
-    const shrunk = h.classList.contains("is-compact") && !isl.classList.contains("is-open");
-    isl.style.width = (shrunk ? small : full) + "px";
+  /* -- widths -- */
+  let FULL = 0;
+  const kids = (el) => [...el.children].reduce((w, c) => w + c.offsetWidth, 0);
+
+  const apply = () => {
+    let focused = false;
+    try { focused = isl.matches(":has(:focus-visible)"); } catch (_) {}
+    const shrunk = h.classList.contains("is-compact") && !isl.classList.contains("is-open") &&
+                   !isl.classList.contains("is-peek") && !focused;
+    isl.classList.toggle("is-shrunk", shrunk);
+    const small = cta.offsetWidth + rem() * 0.7 + 2;          // Book + 0.35rem padding each side + borders
+    isl.style.width = (shrunk ? small : FULL) + "px";
   };
+
+  const measure = () => {
+    h.classList.remove("is-tight", "is-cramped");
+    const gutter = parseFloat(getComputedStyle(h).paddingLeft) * 2;
+    const cap = mobile.matches ? Math.min(460, h.clientWidth - gutter) : h.clientWidth - gutter;
+    // two equal sides + Book + column gaps (0.75rem x2) + bar padding (0.6rem x2) + borders
+    const natural = () => 2 * Math.max(kids(left), kids(right)) + cta.offsetWidth + rem() * 1.5 + rem() * 1.2 + 2;
+    let w = natural();
+    if (w > cap) { h.classList.add("is-tight"); w = natural(); }      // smaller logo / padding
+    if (w > cap) { h.classList.add("is-cramped"); }                   // last resort: Book centred between the two sides
+    FULL = mobile.matches || h.classList.contains("is-cramped") ? cap : Math.min(w, cap);
+    apply();
+  };
+  // re-measure without animating (window resize, fonts, images)
+  const remeasure = () => {
+    isl.style.transition = "none";
+    measure();
+    void isl.offsetWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() => { isl.style.transition = ""; }));
+  };
+
   const watch = { attributes: true, attributeFilter: ["class"] };
-  new MutationObserver(syncWidth).observe(h, watch);
-  new MutationObserver(syncWidth).observe(isl, watch);
-  addEventListener("resize", syncWidth);
-  mobile.addEventListener("change", syncWidth);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncWidth);
-  syncWidth();
+  new MutationObserver(apply).observe(h, watch);
+  new MutationObserver(apply).observe(isl, watch);
+  isl.addEventListener("focusin", apply);
+  isl.addEventListener("focusout", () => setTimeout(apply));
+  addEventListener("resize", remeasure);
+  addEventListener("load", remeasure);
+  mobile.addEventListener("change", remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  h.querySelectorAll("img").forEach((img) => { if (!img.complete) img.addEventListener("load", remeasure); });
+  remeasure();
 
   /* -- desktop: hovering the shrunk pill only expands it after the cursor has stayed put -- */
   const PEEK_DELAY = 2000; // milliseconds
@@ -133,25 +167,31 @@ const CONFIG = {
 
 /* ---------- Island: sliding hover pill ---------- */
 (function navPill() {
-  const nav = document.querySelector(".nav-links");
-  const pill = nav && nav.querySelector(".nav-pill");
+  const bar = document.querySelector(".island__bar");
+  const pill = bar && bar.querySelector(".nav-pill");
   if (!pill) return;
   const move = (a) => {
-    pill.style.width = a.offsetWidth + "px";
-    pill.style.transform = `translateX(${a.offsetLeft}px)`;
+    const b = bar.getBoundingClientRect(), r = a.getBoundingClientRect();
+    pill.style.width = r.width + "px";
+    pill.style.transform = `translateX(${r.left - b.left}px)`;
     pill.classList.add("is-on");
   };
   const rest = () => {
-    const act = nav.querySelector("a.is-active");
+    const act = bar.querySelector(".nav-links a.is-active");
     act ? move(act) : pill.classList.remove("is-on");
   };
-  nav.querySelectorAll("a").forEach((a) => {
+  bar.querySelectorAll(".nav-links a").forEach((a) => {
     a.addEventListener("mouseenter", () => move(a));
     a.addEventListener("focus", () => move(a));
   });
-  nav.addEventListener("mouseleave", rest);
-  nav.addEventListener("focusout", rest);
+  bar.querySelectorAll(".nav-links").forEach((n) => {
+    n.addEventListener("mouseleave", rest);
+    n.addEventListener("focusout", rest);
+  });
   addEventListener("resize", rest);
+  // links shift while the island changes width, so re-seat the pill once it settles
+  const isl = document.querySelector(".island");
+  if (isl) isl.addEventListener("transitionend", (e) => { if (e.propertyName === "width") rest(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
   rest();
 })();

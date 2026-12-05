@@ -193,7 +193,9 @@ p { max-width: 62ch; }
 .btn--wide { width: 100%; }
 .btn[disabled] { opacity: 0.6; pointer-events: none; }
 
-/* ---------- 6. Island navigation ---------- */
+/* ---------- 6. Island navigation ----------
+   Layout: [logo + 3 links]  [BOOK]  [3 links + theme toggle]
+   Book sits in the exact centre, so when the bar shrinks it never moves. */
 .site-header {
   position: fixed;
   inset: 14px 0 auto 0;
@@ -206,7 +208,7 @@ p { max-width: 62ch; }
 .island {
   position: relative;
   pointer-events: auto;
-  width: max-content;
+  width: max-content;            /* fallback; js/script.js sets an exact pixel width */
   max-width: 100%;
   border-radius: 28px;
   background: var(--glass-bg);
@@ -214,32 +216,47 @@ p { max-width: 62ch; }
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid var(--glass-border);
   box-shadow: 0 10px 30px -14px rgba(0,0,0,0.4), inset 0 1px 0 var(--glass-hi);
-  transition: box-shadow 0.5s var(--ease), background 0.4s var(--ease);
+  transition: width 0.6s var(--ease), box-shadow 0.5s var(--ease), background 0.4s var(--ease);
 }
 .site-header.is-scrolled .island { box-shadow: 0 18px 40px -16px rgba(0,0,0,0.5), inset 0 1px 0 var(--glass-hi); }
 
 .island__bar {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);   /* equal sides = Book is dead centre */
   align-items: center;
-  justify-content: space-between;
+  column-gap: 0.75rem;
   height: 56px;
-  padding: 0 0.6rem 0 1.4rem;
-  transition: height 0.5s var(--ease), padding 0.6s var(--ease);
+  padding: 0 0.6rem;
+  transition: height 0.5s var(--ease), padding 0.6s var(--ease), column-gap 0.6s var(--ease);
 }
 .site-header.is-scrolled .island__bar { height: 50px; }
+
+.side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 0.35s var(--ease);
+}
+.side > * { flex: none; }
+.side--left  { justify-content: flex-start; }
+.side--right { justify-content: flex-end; }
+
+.nav-cta { position: relative; z-index: 1; padding: 0.65rem 1.2rem; font-size: 0.72rem; }
 
 .brand {
   display: inline-flex;
   align-items: center;
+  padding-left: 0.8rem;
   font-family: var(--font-serif);
   font-size: 1.35rem;
   letter-spacing: 0.02em;
   font-weight: 600;
   color: var(--fg);
   white-space: nowrap;
-  max-width: 260px;
-  overflow: hidden;
-  transition: max-width 0.6s var(--ease), opacity 0.35s var(--ease);
 }
 .brand span { color: var(--bronze); }
 /* logo images (swap with the theme) */
@@ -248,15 +265,7 @@ p { max-width: 62ch; }
 [data-theme="dark"] .logo-on-light { display: none; }
 [data-theme="dark"] .logo-on-dark { display: block; }
 
-.nav-links {
-  position: relative;
-  display: none;
-  align-items: center;
-  margin-inline: 1.5rem;
-  overflow: hidden;
-  max-width: 560px;
-  transition: max-width 0.6s var(--ease), margin 0.6s var(--ease), opacity 0.35s var(--ease);
-}
+.nav-links { display: none; align-items: center; }
 .nav-links a {
   position: relative;
   z-index: 1;
@@ -286,42 +295,14 @@ p { max-width: 62ch; }
 }
 .nav-pill.is-on { opacity: 1; }
 
-/* compact "island" state: links tuck away while scrolling down, return on hover/focus/scroll up */
-@media (min-width: 900px) {
-  .nav-links { display: flex; }
-  .site-header.is-compact .island:not(.is-peek):not(:focus-within) .nav-links {
-    max-width: 0; margin-inline: 0; opacity: 0;
-  }
-  .site-header.is-compact .island:not(.is-peek):not(:focus-within) .brand,
-  .site-header.is-compact .island:not(.is-peek):not(:focus-within) .nav-actions .theme-toggle {
-    max-width: 0; width: 0; margin-right: 0; border-width: 0; opacity: 0; pointer-events: none;
-  }
-  .site-header.is-compact .island:not(.is-peek):not(:focus-within) .nav-actions .theme-toggle { margin-right: -0.5rem; }
-  .site-header.is-compact .island:not(.is-peek):not(:focus-within) .island__bar { padding: 0 0.35rem; }
-}
-
-.nav-actions { display: none; align-items: center; gap: 0.5rem; }
-.nav-actions .theme-toggle {
-  overflow: hidden;
-  transition: width 0.6s var(--ease), margin 0.6s var(--ease), opacity 0.35s var(--ease),
-              color 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
-}
-@media (min-width: 900px) { .nav-actions { display: flex; } }
-.nav-cta { padding: 0.65rem 1.2rem; font-size: 0.72rem; }
-
 .nav-toggle {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  flex: none;
   width: 46px;
   height: 42px;
-  padding: 0;
-  overflow: hidden;
-  margin-left: 0.25rem;
-  transition: width 0.6s var(--ease), margin 0.6s var(--ease), opacity 0.35s var(--ease);
 }
 .nav-toggle span {
   display: block;
@@ -333,6 +314,30 @@ p { max-width: 62ch; }
 .nav-toggle.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
 .nav-toggle.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* SHRUNK: js/script.js adds .is-shrunk. Sides fade, the bar closes in around Book. */
+.island.is-shrunk .island__bar { column-gap: 0; padding: 0 0.35rem; }
+.island.is-shrunk .side,
+.island.is-shrunk .nav-pill { opacity: 0; pointer-events: none; }
+
+/* Narrow screens: js/script.js measures whether the centred layout fits and tightens it if not. */
+.site-header.is-tight .brand { padding-left: 0.4rem; font-size: 1.15rem; }
+.site-header.is-tight .brand__logo { height: 22px; }
+.site-header.is-tight .nav-links a { padding: 0.55rem 0.6rem; }
+.site-header.is-tight .nav-cta { padding: 0.55rem 0.95rem; font-size: 0.68rem; }
+.site-header.is-tight .nav-toggle { width: 40px; }
+/* last resort: Book is centred between the logo and the menu button instead of the bar */
+.site-header.is-cramped .island__bar { grid-template-columns: minmax(0, max-content) 1fr minmax(0, max-content); }
+.site-header.is-cramped .nav-cta { justify-self: center; }
+
+@media (min-width: 900px) {
+  .nav-links { display: flex; }
+  .nav-toggle, .mobile-menu { display: none; }
+}
+@media (max-width: 899px) {
+  .island { width: 100%; max-width: 460px; }               /* no-JS fallback */
+  .island__bar .theme-toggle { display: none; }            /* lives in the dropdown on mobile */
+}
 
 /* mobile: the island is a bar that grows into a card */
 .mobile-menu {
@@ -353,27 +358,6 @@ p { max-width: 62ch; }
 .mobile-menu a.is-active { color: var(--bronze); }
 .mobile-menu li:has(> .theme-toggle) { padding-top: 1rem; }
 .mobile-menu li:has(> .btn) { display: none; }  /* Book a Session sits in the bar on mobile */
-
-@media (max-width: 899px) {
-  /* The island's width is set in pixels by js/script.js so it can animate smoothly between
-     full width and "just the Book button". This is the no-JS fallback. */
-  .island {
-    width: 100%;
-    max-width: 460px;
-    transition: width 0.6s var(--ease), box-shadow 0.5s var(--ease), background 0.4s var(--ease);
-  }
-  /* logo left; Book a Session + menu button grouped on the right */
-  .nav-actions { display: flex; margin-left: auto; gap: 0; }
-  .nav-actions .theme-toggle { display: none; }
-
-  /* scrolled down: only the Book button stays. Scrolling up brings everything back. */
-  .site-header.is-compact .island:not(.is-open) .brand { max-width: 0; opacity: 0; pointer-events: none; }
-  .site-header.is-compact .island:not(.is-open) .nav-toggle { width: 0; margin-left: 0; opacity: 0; pointer-events: none; }
-  .site-header.is-compact .island:not(.is-open) .island__bar { padding: 0 0.35rem; }
-}
-@media (min-width: 900px) {
-  .nav-toggle, .mobile-menu { display: none; }
-}
 
 /* ---------- 7. Theme toggle ---------- */
 .theme-toggle {
@@ -1240,7 +1224,3 @@ main > :first-child:not(.hero):not(.page-hero) { padding-top: calc(var(--island-
   .text-center > .btn,
   .mt-md > .btn { width: min(100%, 300px); }
 }
-.brand__logo { display: block; height: 28px; width: auto; }
-.logo-on-dark { display: none; }
-[data-theme="dark"] .logo-on-light { display: none; }
-[data-theme="dark"] .logo-on-dark  { display: block; }
